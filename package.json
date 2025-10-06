@@ -1,0 +1,21 @@
+{
+  "name": "sse-dashboard-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=dashboard-ui",
+    "build": "npm run build --workspace=dashboard-ui",
+    "start:frontend": "npm run start --workspace=dashboard-ui",
+    "backend:build": "./gradlew build",
+    "backend:run:gateway": "./gradlew :backend:gateway-service:bootRun",
+    "backend:run:dashboard": "./gradlew :backend:dashboard-service:bootRun",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}

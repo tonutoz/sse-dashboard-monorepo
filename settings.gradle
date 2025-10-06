@@ -1,0 +1,5 @@
+rootProject.name = 'sse-dashboard-monorepo'
+
+include 'backend:common'
+include 'backend:gateway-service'
+include 'backend:dashboard-service'

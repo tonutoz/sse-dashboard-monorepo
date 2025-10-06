@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0' apply false
+    id 'io.spring.dependency-management' version '1.1.4' apply false
+}
+
+allprojects {
+    group = 'com.example.dashboard'
+    version = '1.0.0'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+configure(subprojects.findAll { it.name != 'backend' }) {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+
+    if (!name.contains('common')) {
+        apply plugin: 'org.springframework.boot'
+    }
+
+    java {
+        sourceCompatibility = '17'
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:3.2.0"
+        }
+    }
+
+    if (!name.contains('common')) {
+        dependencies {
+            implementation 'org.springframework.boot:spring-boot-starter'
+            implementation 'org.projectlombok:lombok'
+            annotationProcessor 'org.projectlombok:lombok'
+            testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        }
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+
+    // common 모듈은 라이브러리이므로 bootJar 비활성화
+    if (name.contains('common')) {
+        tasks.whenTaskAdded { task ->
+            if (task.name == 'bootJar') {
+                task.enabled = false
+            }
+        }
+    }
+}

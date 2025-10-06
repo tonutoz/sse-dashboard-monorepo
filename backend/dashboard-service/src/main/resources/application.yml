@@ -1,0 +1,18 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: dashboard-service
+  redis:
+    host: localhost
+    port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: dashboard-service
+      auto-offset-reset: earliest
+
+logging:
+  level:
+    com.example.dashboard: DEBUG
